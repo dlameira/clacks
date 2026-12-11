@@ -322,18 +322,21 @@ header[data-tab] { top: 8px !important; left: 8px !important; }
 
 
 /* ===== Telas de entrada e carregamento, no estilo da tela inicial do LazyVim ===== */
-/* carregamento: só o logo em blocos, uma barra fina e uma linha de status */
-[data-testid="wa-web-loading-screen"] { background: var(--zap-bg) !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 18px !important; }
-[data-testid="wa-web-loading-screen"] > * { display: none !important; }
-[data-testid="wa-web-loading-screen"] > div:has(progress) { display: block !important; width: 300px !important; margin: 0 !important; }
-[data-testid="wa-web-loading-screen"] progress { appearance: none !important; -webkit-appearance: none !important; width: 100% !important; height: 2px !important; border: none !important; background: var(--zap-linha) !important; }
+/* carregamento: só o logo em blocos, uma barra fina (quando o WhatsApp mostra uma) e uma linha de status.
+ * Só pinta por cima: ::before cobre a tela inteira com o logo e ::after é a linha de status. NÃO mexer no
+ * display da tela nem no dos filhos: desde dez/2026 o WhatsApp tem uma tela de abertura estática
+ * (#wa_web_initial_startup, fora do React) que ele tira animando os filhos e esperando a animação acabar;
+ * forçar display aqui pode segurar a tela para sempre. Os pseudo-elementos são da própria tela, então
+ * somem junto com ela, seja removida, escondida ou transparente. */
+[data-testid="wa-web-loading-screen"] > div:has(progress) { position: fixed !important; top: calc(50% + 62px) !important; left: calc(50% - 150px) !important; width: 300px !important; height: 2px !important; margin: 0 !important; z-index: 2 !important; }
+[data-testid="wa-web-loading-screen"] progress { display: block !important; appearance: none !important; -webkit-appearance: none !important; width: 100% !important; height: 2px !important; border: none !important; background: var(--zap-linha) !important; }
 [data-testid="wa-web-loading-screen"] progress::-webkit-progress-bar { background: var(--zap-linha) !important; }
 [data-testid="wa-web-loading-screen"] progress::-webkit-progress-value { background: var(--zap-destaque) !important; }
-[data-testid="wa-web-loading-screen"]::before {
-  content: "██╗    ██╗██╗  ██╗ █████╗ ████████╗███████╗ █████╗ ██████╗ ██████╗\A ██║    ██║██║  ██║██╔══██╗╚══██╔══╝██╔════╝██╔══██╗██╔══██╗██╔══██╗\A ██║ █╗ ██║███████║███████║   ██║   ███████╗███████║██████╔╝██████╔╝\A ██║███╗██║██╔══██║██╔══██║   ██║   ╚════██║██╔══██║██╔═══╝ ██╔═══╝\A ╚███╔███╔╝██║  ██║██║  ██║   ██║   ███████║██║  ██║██║     ██║\A  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝"; white-space: pre; text-align: left; font: 11px/normal var(--zap-fonte); letter-spacing: 0; color: var(--zap-destaque); order: 0;
+#wa_web_initial_startup::before, [data-testid="wa-web-loading-screen"]::before {
+  position: fixed; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: var(--zap-bg);
+  content: "██╗    ██╗██╗  ██╗ █████╗ ████████╗███████╗ █████╗ ██████╗ ██████╗\A ██║    ██║██║  ██║██╔══██╗╚══██╔══╝██╔════╝██╔══██╗██╔══██╗██╔══██╗\A ██║ █╗ ██║███████║███████║   ██║   ███████╗███████║██████╔╝██████╔╝\A ██║███╗██║██╔══██║██╔══██║   ██║   ╚════██║██╔══██║██╔═══╝ ██╔═══╝\A ╚███╔███╔╝██║  ██║██║  ██║   ██║   ███████║██║  ██║██║     ██║\A  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝"; white-space: pre; text-align: left; font: 11px/normal var(--zap-fonte); letter-spacing: 0; color: var(--zap-destaque);
 }
-[data-testid="wa-web-loading-screen"] > div:has(progress) { order: 1; }
-[data-testid="wa-web-loading-screen"]::after { content: "carregando conversas…"; font: 11px var(--zap-fonte); color: #6a6a6a; order: 2; }
+#wa_web_initial_startup::after, [data-testid="wa-web-loading-screen"]::after { content: "carregando conversas…"; position: fixed; left: 0; right: 0; top: calc(50% + 82px); z-index: 2; text-align: center; font: 11px var(--zap-fonte); color: #6a6a6a; }
 
 /* entrada (nenhuma conversa aberta): logo + atalhos, como o painel do LazyVim */
 [data-testid="intro-panel"] { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 28px !important; background: var(--zap-bg) !important; }

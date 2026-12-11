@@ -30,9 +30,15 @@ O projeto se chamava zap-terminal. Os prefixos internos `zap-` (classes, eventos
 - Carregar a pasta em `chrome://extensions` (modo do desenvolvedor) ou com `--load-extension=<pasta>`.
 - CSS entra sozinho em ~2 s. JS pede recarregar a extensão (↻) ou reiniciar o navegador.
 - Se o WhatsApp mudar a página: conferir primeiro os seletores em `ajustes.css` e as buscas de elementos em `carregar.js`.
+- Tela de carregamento: o CSS só pinta por cima (`::before`/`::after`). Não forçar `display` nela nem nos filhos: o
+  WhatsApp tira a tela de abertura (`#wa_web_initial_startup`) animando os filhos e esperando a animação acabar.
+- Da oficina não dá para ver o DOM ao vivo: o WhatsApp recusa o navegador de teste (headless). O que dá: ler os pacotes
+  públicos de `static.whatsapp.net` e testar numa página de imitação local. Conferência final sempre no PC.
 - Parecidos que existem (nenhum faz a navegação por setas): Dark WhatsApp (Stylus), Vimium WhatsApp Helper.
 
 ## Pendências
+- [ ] Confirmar no PC que a tela de carregamento sai com o WhatsApp novo (v0.4.3, corrigido sem ver o DOM ao vivo).
+- [ ] Conferir no layout novo se `#side`, `#pane-side` e `intro-panel` continuam valendo (lista, setas, tela de entrada).
 - [ ] Conferir os menus (⋮, clique direito, anexar) e janelas no novo visual; seletores feitos sem ver o DOM ao vivo.
 - [ ] Retestar ↑ rápido na lista (não deve mais entrar no modo de mensagens).
 - [ ] Retestar o Esc com imagem aberta no modo de mensagens (corrigido, não retestado).
@@ -44,4 +50,5 @@ O projeto se chamava zap-terminal. Os prefixos internos `zap-` (classes, eventos
 - [ ] Opcional: trocar os prefixos internos `zap-` por `clacks-` (pede retestar tudo).
 
 ## Onde paramos
-2026-11-16 · v0.4.1. Menus e janelas no padrão das molduras; ↑ rápido na lista não entra mais na conversa.
+2026-12-11 · v0.4.3. WhatsApp mudou a abertura (tela estática `#wa_web_initial_startup`, entrada "Escaneie para entrar");
+a tela de carregamento do clacks ficava presa. CSS dela refeito para só pintar por cima. Falta confirmar no PC.
