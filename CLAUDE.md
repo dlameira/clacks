@@ -37,7 +37,6 @@ O projeto se chamava zap-terminal. Os prefixos internos `zap-` (classes, eventos
 - Parecidos que existem (nenhum faz a navegação por setas): Dark WhatsApp (Stylus), Vimium WhatsApp Helper.
 
 ## Pendências
-- [ ] Confirmar no PC que a tela de carregamento sai com o WhatsApp novo (v0.4.3, corrigido sem ver o DOM ao vivo).
 - [ ] Conferir no layout novo se `#side`, `#pane-side` e `intro-panel` continuam valendo (lista, setas, tela de entrada).
 - [ ] Conferir os menus (⋮, clique direito, anexar) e janelas no novo visual; seletores feitos sem ver o DOM ao vivo.
 - [ ] Retestar ↑ rápido na lista (não deve mais entrar no modo de mensagens).
@@ -51,4 +50,4 @@ O projeto se chamava zap-terminal. Os prefixos internos `zap-` (classes, eventos
 
 ## Onde paramos
 2026-12-11 · v0.4.3. WhatsApp mudou a abertura (tela estática `#wa_web_initial_startup`, entrada "Escaneie para entrar");
-a tela de carregamento do clacks ficava presa. CSS dela refeito para só pintar por cima. Falta confirmar no PC.
+a tela de carregamento do clacks ficava presa. CSS dela refeito para só pintar por cima; o Daniel confirmou no PC no mesmo dia.
